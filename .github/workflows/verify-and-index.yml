@@ -44,13 +44,7 @@ jobs:
             sid="$(basename "$dir")"
             echo "::group::Scanning skill: $sid"
             skillspector scan "$dir" --no-llm --format terminal
-            python3 -c '
-import json, sys
-p = ".ci/scan_results.json"
-d = json.load(open(p))
-d[sys.argv[1]] = "verified"
-json.dump(d, open(p, "w"))
-' "$sid"
+            python3 -c 'import json, sys; p=".ci/scan_results.json"; d=json.load(open(p)); d[sys.argv[1]]="verified"; json.dump(d, open(p, "w"))' "$sid"
             echo "::endgroup::"
           done
 
