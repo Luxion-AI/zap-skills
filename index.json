@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "mirror": "Luxion-AI/zap-skills",
+  "generated_at": "2026-12-31T15:09:38Z",
+  "skills": [
+    {
+      "id": "zap-arch-ops",
+      "name": "zap-arch-ops",
+      "version": "1.0.0",
+      "description": "Safely operate zap (zap-next) on Arch Linux / CachyOS for searching, installing, auditing, checking Arch News, downgrading packages, and managing user-local AppImages.",
+      "archive_url": "https://raw.githubusercontent.com/Luxion-AI/zap-skills/main/dist/zap-arch-ops.tar.gz",
+      "sha256": "bdbbfca94d7a68fd478d4b2686d15416e03668f7e561a6db6e2bdc3229d62df3",
+      "size_bytes": 1082,
+      "source": "Luxion-AI/zap-skills",
+      "scan_status": "pending-ci",
+      "scanner": "nvidia/skillspector"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+name: Verify Skills with NVIDIA SkillSpector & Build Index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+  pull_request:
+    paths:
+      - "skills/**"
+      - "scripts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan-and-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv and NVIDIA SkillSpector
+        run: |
+          pip install --upgrade uv
+          uv tool install skillspector
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Scan every skill with SkillSpector (--no-llm)
+        run: |
+          set -euo pipefail
+          mkdir -p .ci
+          echo '{}' > .ci/scan_results.json
+          for dir in skills/*/; do
+            [ -d "$dir" ] || continue
+            sid="$(basename "$dir")"
+            echo "::group::Scanning skill: $sid"
+            skillspector scan "$dir" --no-llm --format terminal
+            python3 -c '
+import json, sys
+p = ".ci/scan_results.json"
+d = json.load(open(p))
+d[sys.argv[1]] = "verified"
+json.dump(d, open(p, "w"))
+' "$sid"
+            echo "::endgroup::"
+          done
+
+      - name: Build deterministic dist archives and index.json
+        run: |
+          python3 scripts/build_index.py \
+            --repo "${{ github.repository }}" \
+            --branch main \
+            --results-json .ci/scan_results.json
+
+      - name: Commit verified dist/ and index.json on main
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          if [ -n "$(git status --porcelain dist index.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add dist index.json
+            git commit -m "chore(index): publish SkillSpector-verified skills index [skip ci]"
+            git push
+          else
+            echo "index.json and dist/ are already up to date."
+          fi
