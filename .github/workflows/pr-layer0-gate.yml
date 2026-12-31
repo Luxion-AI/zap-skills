@@ -1,0 +1,47 @@
+name: PR Layer 0 Security Gate
+
+on:
+  pull_request:
+    paths:
+      - "skills/**"
+      - "security/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+
+jobs:
+  layer0-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv, NVIDIA SkillSpector & Cisco skill-scanner
+        run: |
+          pip install --upgrade uv
+          uv tool install --python 3.12 skillspector
+          uv tool install --python 3.12 cisco-ai-skill-scanner
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Run Layer 0 hygiene & dual static scanners on every skill
+        run: |
+          set -euo pipefail
+          mkdir -p .ci/reports
+          python3 security/scripts/layer0_hygiene.py skills/*/ --json --output .ci/reports/layer0.json
+          python3 security/scripts/run_pipeline.py --all --no-llm --output .ci/reports/pipeline-l0.json
+
+      - name: Upload Layer 0 audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layer0-security-reports
+          path: .ci/reports/

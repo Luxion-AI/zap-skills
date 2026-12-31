@@ -1,16 +1,13 @@
-name: Verify Skills with NVIDIA SkillSpector & Build Index
+name: Verify Skills (Layer 0) & Build Schema-v2 Index
 
 on:
   push:
     branches: [main]
     paths:
       - "skills/**"
+      - "security/**"
       - "scripts/**"
       - ".github/workflows/**"
-  pull_request:
-    paths:
-      - "skills/**"
-      - "scripts/**"
   workflow_dispatch:
 
 permissions:
@@ -28,41 +25,50 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install uv and NVIDIA SkillSpector
+      - name: Install uv, NVIDIA SkillSpector & Cisco skill-scanner
         run: |
           pip install --upgrade uv
-          uv tool install skillspector
+          uv tool install --python 3.12 skillspector
+          uv tool install --python 3.12 cisco-ai-skill-scanner
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-      - name: Scan every skill with SkillSpector (--no-llm)
+      - name: Run Layer 0 hygiene & static pipeline
         run: |
           set -euo pipefail
           mkdir -p .ci
-          echo '{}' > .ci/scan_results.json
-          for dir in skills/*/; do
-            [ -d "$dir" ] || continue
-            sid="$(basename "$dir")"
-            echo "::group::Scanning skill: $sid"
-            skillspector scan "$dir" --no-llm --format terminal
-            python3 -c 'import json, sys; p=".ci/scan_results.json"; d=json.load(open(p)); d[sys.argv[1]]="verified"; json.dump(d, open(p, "w"))' "$sid"
-            echo "::endgroup::"
-          done
+          python3 security/scripts/layer0_hygiene.py skills/*/
+          python3 security/scripts/run_pipeline.py --all --no-llm --output .ci/pipeline-l0.json
 
-      - name: Build deterministic dist archives and index.json
+      - name: Build deterministic dist archives and schema-v2 index.json
         run: |
           python3 scripts/build_index.py \
             --repo "${{ github.repository }}" \
             --branch main \
-            --results-json .ci/scan_results.json
+            --results-json .ci/pipeline-l0.json
+
+      - name: Sign index.json with Ed25519 (if ZAP_SKILLS_ED25519_PEM secret is set)
+        if: github.ref == 'refs/heads/main'
+        env:
+          ZAP_SKILLS_ED25519_PEM: ${{ secrets.ZAP_SKILLS_ED25519_PEM }}
+        run: |
+          if [ -n "$ZAP_SKILLS_ED25519_PEM" ]; then
+            umask 077
+            printf '%s\n' "$ZAP_SKILLS_ED25519_PEM" > .ci/ed25519.pem
+            python3 scripts/sign_index.py sign --priv .ci/ed25519.pem --file index.json
+            rm -f .ci/ed25519.pem
+          else
+            echo "ZAP_SKILLS_ED25519_PEM not set; skipping Ed25519 signature."
+          fi
 
       - name: Commit verified dist/ and index.json on main
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main'
         run: |
-          if [ -n "$(git status --porcelain dist index.json)" ]; then
+          if [ -n "$(git status --porcelain dist index.json index.json.sig)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add dist index.json
-            git commit -m "chore(index): publish SkillSpector-verified skills index [skip ci]"
+            [ -f index.json.sig ] && git add index.json.sig
+            git commit -m "chore(index): publish schema-v2 verified skills index [skip ci]"
             git push
           else
             echo "index.json and dist/ are already up to date."

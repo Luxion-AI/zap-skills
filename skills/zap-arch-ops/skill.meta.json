@@ -1,0 +1,12 @@
+{
+  "name": "zap-arch-ops",
+  "version": "1.0.0",
+  "description": "Safely operate zap (zap-next) on Arch Linux / CachyOS for searching, installing, auditing, checking Arch News, downgrading packages, and managing user-local AppImages.",
+  "author": "Luxion-AI",
+  "capabilities": {
+    "shell": true,
+    "network": false,
+    "filesystem_write": false,
+    "read_only": false
+  }
+}

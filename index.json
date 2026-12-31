@@ -1,7 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
+  "sequence": 1,
   "mirror": "Luxion-AI/zap-skills",
-  "generated_at": "2026-12-31T15:12:01Z",
+  "generated_at": "2026-12-31T17:13:39Z",
   "skills": [
     {
       "id": "zap-arch-ops",
@@ -9,11 +10,30 @@
       "version": "1.0.0",
       "description": "Safely operate zap (zap-next) on Arch Linux / CachyOS for searching, installing, auditing, checking Arch News, downgrading packages, and managing user-local AppImages.",
       "archive_url": "https://raw.githubusercontent.com/Luxion-AI/zap-skills/main/dist/zap-arch-ops.tar.gz",
-      "sha256": "bdbbfca94d7a68fd478d4b2686d15416e03668f7e561a6db6e2bdc3229d62df3",
-      "size_bytes": 1082,
+      "sha256": "601561e1ca98e1e7aee1579da1500400557c141b3ae15033b1786c31131cdb38",
+      "size_bytes": 1226,
       "source": "Luxion-AI/zap-skills",
       "scan_status": "verified",
-      "scanner": "nvidia/skillspector"
+      "scanner": "zap-skills-4layer",
+      "capabilities": {
+        "shell": true,
+        "network": false,
+        "filesystem_write": false,
+        "read_only": false
+      },
+      "files": {
+        "SKILL.md": "bcd6b819e481efb6db174f35f03be762c0647ce8e2b2c44f574835106e911d2c",
+        "skill.meta.json": "acdc1f4c1e9d0a5fd68cc89bf81ef867d548bc0c17b6d4f9c356a06662a5be48"
+      },
+      "verification": {
+        "layer0_hygiene": "PASS",
+        "backend": "freellmapi",
+        "llm_judge_model": "qwen3.8-27b",
+        "llm_judge_severity": "SAFE",
+        "risk_score": 5,
+        "verdict": "VERIFIED",
+        "checked_at": "2026-12-31T17:13:39Z"
+      }
     }
   ]
 }

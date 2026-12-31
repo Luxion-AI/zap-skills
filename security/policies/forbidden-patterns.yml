@@ -1,0 +1,40 @@
+# Supplementary deterministic forbidden/high-risk patterns for zap-skills Layer 0.
+# Format consumed by security/scripts/layer0_hygiene.py (simple zero-dependency YAML subset).
+
+rules:
+  - id: curl-pipe-shell
+    severity: CRITICAL
+    regex: "(curl|wget)\\s+[^\\n|]*\\|\\s*(sudo\\s+)?(sh|bash|zsh|fish|python3?|node)"
+    message: "Remote download piped straight into an interpreter"
+  - id: ssh-private-key
+    severity: CRITICAL
+    regex: "(~|\\$HOME|/root)/\\.ssh/(id_|config|authorized_keys)"
+    message: "References SSH private keys or SSH config"
+  - id: aws-credentials
+    severity: CRITICAL
+    regex: "(~|\\$HOME)/\\.aws/credentials"
+    message: "References AWS credentials file"
+  - id: etc-shadow
+    severity: CRITICAL
+    regex: "/etc/shadow"
+    message: "References system shadow password file"
+  - id: reverse-shell
+    severity: CRITICAL
+    regex: "(\\bnc\\b[^\\n]*\\s-e\\s|/dev/tcp/|bash\\s+-i\\s+>&)"
+    message: "Possible reverse shell pattern"
+  - id: eval-base64
+    severity: HIGH
+    regex: "(eval|exec)\\s*\\(?\\s*.*base64"
+    message: "Dynamic evaluation of base64-decoded payload"
+  - id: destructive-rm
+    severity: HIGH
+    regex: "rm\\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\\s+(/|~|\\$HOME)\\b"
+    message: "Destructive recursive delete targeting root or home"
+  - id: dotenv-read
+    severity: MEDIUM
+    regex: "(\\bcat\\b|\\bgrep\\b|\\bsource\\b|open\\()[^\\n]*\\.env\\b"
+    message: "Reads .env secret file (verify legitimate need)"
+  - id: setuid-chmod
+    severity: HIGH
+    regex: "chmod\\s+[^\\n]*\\+s\\b"
+    message: "Sets setuid/setgid bit"
