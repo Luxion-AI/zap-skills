@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "mirror": "Luxion-AI/zap-skills",
-  "generated_at": "2026-12-31T15:09:38Z",
+  "generated_at": "2026-12-31T15:12:01Z",
   "skills": [
     {
       "id": "zap-arch-ops",
@@ -12,7 +12,7 @@
       "sha256": "bdbbfca94d7a68fd478d4b2686d15416e03668f7e561a6db6e2bdc3229d62df3",
       "size_bytes": 1082,
       "source": "Luxion-AI/zap-skills",
-      "scan_status": "pending-ci",
+      "scan_status": "verified",
       "scanner": "nvidia/skillspector"
     }
   ]
