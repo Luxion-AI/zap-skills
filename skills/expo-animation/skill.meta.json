@@ -1,0 +1,16 @@
+{
+  "name": "expo-animation",
+  "version": "1.0.0",
+  "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right \u2014 should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation use `animate`.",
+  "author": "Expo",
+  "license": "MIT",
+  "source_repo": "expo/skills",
+  "source_commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+  "source_url": "https://github.com/expo/skills/tree/759923e0f388/plugins/expo/skills/expo-animation",
+  "capabilities": {
+    "shell": false,
+    "network": false,
+    "filesystem_write": false,
+    "read_only": true
+  }
+}

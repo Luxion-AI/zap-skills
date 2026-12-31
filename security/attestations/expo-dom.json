@@ -1,0 +1,12 @@
+{
+  "skill": "expo-dom",
+  "sha256": "a8deb331bb372bcf0ec8e68be7dcf31cf137fad23d444148103766b3d28a1051",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 0,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

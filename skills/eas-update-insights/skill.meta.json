@@ -1,0 +1,16 @@
+{
+  "name": "eas-update-insights",
+  "version": "1.0.0",
+  "description": "Check the health of published EAS Update: crash rates, install/launch counts, unique users, payload size, and the split between embedded and OTA users per channel. Use when the user asks how an update is performing, whether a rollout is healthy, how many users are on the embedded build vs OTA, or wants to gate CI on update health.",
+  "author": "Expo",
+  "license": "MIT",
+  "source_repo": "expo/skills",
+  "source_commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+  "source_url": "https://github.com/expo/skills/tree/759923e0f388/plugins/expo/skills/eas-update-insights",
+  "capabilities": {
+    "shell": false,
+    "network": false,
+    "filesystem_write": false,
+    "read_only": true
+  }
+}

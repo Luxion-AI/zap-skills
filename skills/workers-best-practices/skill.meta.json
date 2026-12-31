@@ -1,0 +1,16 @@
+{
+  "name": "workers-best-practices",
+  "version": "1.0.0",
+  "description": "Cloudflare Workers best practices for production applications. Use when writing, reviewing, or configuring Workers.",
+  "author": "Cloudflare",
+  "license": "Apache-2.0",
+  "source_repo": "cloudflare/skills",
+  "source_commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+  "source_url": "https://github.com/cloudflare/skills/tree/632f781b4a1f/skills/workers-best-practices",
+  "capabilities": {
+    "shell": false,
+    "network": false,
+    "filesystem_write": false,
+    "read_only": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "cloudflare-one",
+  "version": "1.0.0",
+  "description": "Design, configure, troubleshoot, or review Cloudflare One Zero Trust and SASE deployments. Use cloudflare-one-migrations for migration planning from other vendors. Also use when an agent, script, crawler, or other non-browser client needs to reach a webpage or API protected by Cloudflare Access.",
+  "author": "Cloudflare",
+  "license": "Apache-2.0",
+  "source_repo": "cloudflare/skills",
+  "source_commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+  "source_url": "https://github.com/cloudflare/skills/tree/632f781b4a1f/skills/cloudflare-one",
+  "capabilities": {
+    "shell": false,
+    "network": false,
+    "filesystem_write": false,
+    "read_only": true
+  }
+}

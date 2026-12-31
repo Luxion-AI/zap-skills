@@ -1,0 +1,12 @@
+{
+  "skill": "pdf",
+  "sha256": "646f60b18c6111a7390b91f8373443025da6141312ee93763444d78acb1e1124",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "qwen3.8-27b",
+  "llm_judge_severity": "SAFE",
+  "risk_score": 7,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

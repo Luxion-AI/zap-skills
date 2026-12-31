@@ -1,0 +1,12 @@
+{
+  "skill": "expo-dev-client",
+  "sha256": "0b6b615c90ef62f9b6463ffbfa4a937cd9b8511f29bc5fe21d6d5b2376884f2f",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 12,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

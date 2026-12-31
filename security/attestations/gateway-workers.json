@@ -1,0 +1,12 @@
+{
+  "skill": "gateway-workers",
+  "sha256": "022cd7ac11b28e3080b3494c9abd65395c096573087b67b47d506d2067ecf492",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "gpt-oss-120b",
+  "llm_judge_severity": "SAFE",
+  "risk_score": 0,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

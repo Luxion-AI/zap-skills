@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Build deterministic .tar.gz archives and schema-v2 index.json for Luxion-AI/zap-skills.
 
-Single source of truth (no duplicate registry/manifest.json):
+Single source of truth:
 - Preserves top-level keys consumed by zap-next v0.5.x
-- Adds monotonic `sequence`, `capabilities` (from skill.meta.json), per-file `files` SHA-256 map,
-  and `verification` audit metadata.
+- Preserves SHA-256-pinned LLM attestations from security/attestations/<id>.json (or previous index.json)
+  so CI running `--no-llm` never downgrades a skill already verified through all 4 layers.
+- Invalidates attestation automatically if even 1 byte of the skill archive changes.
+- Keeps `sequence` and `generated_at` unchanged on true no-op rebuilds.
 """
 
 from __future__ import annotations
@@ -45,6 +47,19 @@ def load_skill_meta(skill_dir: Path) -> dict:
     if not p.is_file() or p.is_symlink():
         return {}
     return json.loads(p.read_text(encoding="utf-8"))
+
+
+def load_attestation(att_dir: Path, skill_id: str, sha256: str) -> dict | None:
+    p = att_dir / f"{skill_id}.json"
+    if not p.is_file() or p.is_symlink():
+        return None
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if data.get("sha256") == sha256 and data.get("verdict") == "VERIFIED":
+            return data
+    except Exception:
+        return None
+    return None
 
 
 def pack_skill_deterministic(skill_dir: Path, out_tar: Path) -> tuple[str, int, dict[str, str]]:
@@ -97,6 +112,18 @@ def pack_skill_deterministic(skill_dir: Path, out_tar: Path) -> tuple[str, int, 
     return digest, len(payload), file_hashes
 
 
+def normalize_for_diff(entries: list[dict]) -> list[dict]:
+    out = []
+    for e in entries:
+        c = dict(e)
+        if "verification" in c and isinstance(c["verification"], dict):
+            v = dict(c["verification"])
+            v.pop("checked_at", None)
+            c["verification"] = v
+        out.append(c)
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default="Luxion-AI/zap-skills")
@@ -104,19 +131,28 @@ def main() -> int:
     ap.add_argument("--scan-status", default="pending-ci", choices=["pending-ci", "verified", "layer0-verified"])
     ap.add_argument("--scanner", default="zap-skills-4layer")
     ap.add_argument("--results-json", help="Optional JSON mapping skill_id -> status or run_pipeline report")
+    ap.add_argument("--write-attestations", action="store_true", help="Write security/attestations/<id>.json for VERIFIED skills")
     args = ap.parse_args()
 
     root = Path(__file__).resolve().parent.parent
     skills_root = root / "skills"
     dist_root = root / "dist"
+    att_dir = root / "security" / "attestations"
     dist_root.mkdir(parents=True, exist_ok=True)
 
     index_path = root / "index.json"
+    prev_index: dict = {}
     prev_seq = 0
+    prev_by_id: dict[str, dict] = {}
     if index_path.is_file():
         try:
-            prev_seq = int(json.loads(index_path.read_text(encoding="utf-8")).get("sequence", 0))
+            prev_index = json.loads(index_path.read_text(encoding="utf-8"))
+            prev_seq = int(prev_index.get("sequence", 0))
+            for ps in prev_index.get("skills", []):
+                if isinstance(ps, dict) and "id" in ps:
+                    prev_by_id[ps["id"]] = ps
         except Exception:
+            prev_index = {}
             prev_seq = 0
 
     scan_map: dict[str, str] = {}
@@ -134,6 +170,7 @@ def main() -> int:
                     "llm_judge_model": rep.get("llm_judge_model"),
                     "llm_judge_severity": rep.get("llm_judge_severity"),
                     "risk_score": rep.get("nvidia_risk_score"),
+                    "cisco_severity": rep.get("cisco_static_severity"),
                     "verdict": ver,
                 }
         elif isinstance(raw_res, dict):
@@ -155,14 +192,34 @@ def main() -> int:
         sm = load_skill_meta(skill_dir)
         tar_path = dist_root / f"{sid}.tar.gz"
         sha256, size_bytes, file_hashes = pack_skill_deterministic(skill_dir, tar_path)
+
         status = scan_map.get(sid, args.scan_status)
+        verif = dict(verif_map[sid]) if sid in verif_map else None
+
+        if args.write_attestations and status == "verified" and verif is not None:
+            att_dir.mkdir(parents=True, exist_ok=True)
+            att_payload = {"skill": sid, "sha256": sha256, **verif, "checked_at": now_iso}
+            (att_dir / f"{sid}.json").write_text(json.dumps(att_payload, indent=2) + "\n", encoding="utf-8")
+
+        # Preserve SHA-256-pinned full 4-layer attestation across --no-llm CI rebuilds.
+        if status != "verified":
+            att = load_attestation(att_dir, sid, sha256)
+            if att is not None:
+                status = "verified"
+                verif = {k: v for k, v in att.items() if k not in ("skill", "sha256")}
+            elif sid in prev_by_id:
+                pe = prev_by_id[sid]
+                if pe.get("sha256") == sha256 and pe.get("scan_status") == "verified":
+                    status = "verified"
+                    verif = pe.get("verification")
+
         caps = sm.get("capabilities") or {
             "shell": False,
             "network": False,
             "filesystem_write": False,
             "read_only": False,
         }
-        entry = {
+        entry: dict = {
             "id": sid,
             "name": sm.get("name") or fm.get("name", sid),
             "version": sm.get("version") or fm.get("version", "1.0.0"),
@@ -170,15 +227,33 @@ def main() -> int:
             "archive_url": f"https://raw.githubusercontent.com/{args.repo}/{args.branch}/dist/{sid}.tar.gz",
             "sha256": sha256,
             "size_bytes": size_bytes,
-            "source": args.repo,
+            "source": sm.get("source_repo") or args.repo,
+            "license": sm.get("license") or "MIT",
             "scan_status": status,
             "scanner": args.scanner,
             "capabilities": caps,
             "files": file_hashes,
         }
-        if sid in verif_map:
-            entry["verification"] = {**verif_map[sid], "checked_at": now_iso}
+        if sm.get("source_repo"):
+            entry["source_repo"] = sm["source_repo"]
+        if sm.get("source_url"):
+            entry["source_url"] = sm["source_url"]
+        if sm.get("source_commit"):
+            entry["source_commit"] = sm["source_commit"]
+        if sm.get("author"):
+            entry["author"] = sm["author"]
+        if verif is not None:
+            entry["verification"] = verif if "checked_at" in verif else {**verif, "checked_at": now_iso}
         entries.append(entry)
+
+    unchanged = (
+        prev_index.get("schema") == 2
+        and prev_index.get("mirror") == args.repo
+        and normalize_for_diff(prev_index.get("skills", [])) == normalize_for_diff(entries)
+    )
+    if unchanged:
+        print(f"index.json unchanged (sequence={prev_seq}, {len(entries)} skill(s)).")
+        return 0
 
     index = {
         "schema": 2,

@@ -1,0 +1,16 @@
+{
+  "name": "expo-router",
+  "version": "1.0.0",
+  "description": "Navigation and routing for Expo Router. Covers file-based routes, groups and dynamic routes, folder organization, Link with previews and context menus, native Stack, page titles, modals and form sheets, NativeTabs, headers and toolbars, and header search bars.",
+  "author": "Expo",
+  "license": "MIT",
+  "source_repo": "expo/skills",
+  "source_commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+  "source_url": "https://github.com/expo/skills/tree/759923e0f388/plugins/expo/skills/expo-router",
+  "capabilities": {
+    "shell": false,
+    "network": false,
+    "filesystem_write": false,
+    "read_only": true
+  }
+}

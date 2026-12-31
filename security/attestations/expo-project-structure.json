@@ -1,0 +1,12 @@
+{
+  "skill": "expo-project-structure",
+  "sha256": "87fee4fee9b376c9ccc41ce1f572d006fea77be6051c9112ea9b084484ed0b5d",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "SAFE",
+  "risk_score": 0,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

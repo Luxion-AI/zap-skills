@@ -1,0 +1,16 @@
+{
+  "name": "web-perf",
+  "version": "1.0.0",
+  "description": "Audit, diagnose, or optimize website loading and interaction performance, Core Web Vitals, and Lighthouse performance scores.",
+  "author": "Cloudflare",
+  "license": "Apache-2.0",
+  "source_repo": "cloudflare/skills",
+  "source_commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+  "source_url": "https://github.com/cloudflare/skills/tree/632f781b4a1f/skills/web-perf",
+  "capabilities": {
+    "shell": false,
+    "network": false,
+    "filesystem_write": false,
+    "read_only": true
+  }
+}

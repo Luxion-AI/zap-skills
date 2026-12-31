@@ -1,0 +1,16 @@
+{
+  "name": "frameworks-on-cloudflare",
+  "version": "1.0.0",
+  "description": "Build, migrate, and deploy web-framework applications on Cloudflare Workers. Use when a framework project such as Astro, SvelteKit, React Router, TanStack Start, Nuxt, Hono, or a React or Vue SPA targets Cloudflare, or when a framework repository contains Workers deployment configuration.",
+  "author": "Cloudflare",
+  "license": "Apache-2.0",
+  "source_repo": "cloudflare/skills",
+  "source_commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+  "source_url": "https://github.com/cloudflare/skills/tree/632f781b4a1f/skills/frameworks-on-cloudflare",
+  "capabilities": {
+    "shell": false,
+    "network": false,
+    "filesystem_write": false,
+    "read_only": true
+  }
+}

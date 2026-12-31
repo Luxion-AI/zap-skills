@@ -1,0 +1,12 @@
+{
+  "skill": "expo-router",
+  "sha256": "0794ce72748aed213e79cd27328abd3906cfc4d511fb6be626a7747ed6f4faf9",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 7,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

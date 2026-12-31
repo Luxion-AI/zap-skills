@@ -1,0 +1,16 @@
+{
+  "name": "expo-native-ui",
+  "version": "1.0.0",
+  "description": "Build beautiful, native-feeling Expo screens. Covers Apple HIG styling, semantic colors, native controls, SF Symbols, media, visual effects, gradients, storage, and responsive layout. For routing and navigation, use the expo-router skill; for motion and animation, use the expo-animation skill.",
+  "author": "Expo",
+  "license": "MIT",
+  "source_repo": "expo/skills",
+  "source_commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+  "source_url": "https://github.com/expo/skills/tree/759923e0f388/plugins/expo/skills/expo-native-ui",
+  "capabilities": {
+    "shell": false,
+    "network": false,
+    "filesystem_write": false,
+    "read_only": true
+  }
+}

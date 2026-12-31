@@ -1,0 +1,12 @@
+{
+  "skill": "frontend-design",
+  "sha256": "f9559e9ec0fc36846eedd38c19a9098f440d2c124af9820e14e69c3f7ee0ea49",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 13,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

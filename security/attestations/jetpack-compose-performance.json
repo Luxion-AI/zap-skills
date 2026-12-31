@@ -1,0 +1,12 @@
+{
+  "skill": "jetpack-compose-performance",
+  "sha256": "836a9dd93a2235f34f65203a6361fb4d117b85ccf6e8278aaec8de7635a9da65",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 0,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

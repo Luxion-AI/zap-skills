@@ -1,0 +1,12 @@
+{
+  "skill": "verification-before-completion",
+  "sha256": "27a0940ba23d50f3dfbd7a94bec5647449a340cc25743d2e0fad3e7f920c99b0",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 7,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

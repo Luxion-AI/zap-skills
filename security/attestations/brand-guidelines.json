@@ -1,0 +1,12 @@
+{
+  "skill": "brand-guidelines",
+  "sha256": "c6a58041bae017b65baf58518e601d21e0cf485d7cafc81c4c07c158b85d0b5e",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 0,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

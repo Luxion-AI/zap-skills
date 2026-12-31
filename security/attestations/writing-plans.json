@@ -1,0 +1,12 @@
+{
+  "skill": "writing-plans",
+  "sha256": "c0cbc28b1f049b7c9b6e2195d760e631ae20de20f3a80eec5a1f4fc14f4807f4",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 0,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

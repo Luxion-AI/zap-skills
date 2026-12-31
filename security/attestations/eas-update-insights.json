@@ -1,0 +1,12 @@
+{
+  "skill": "eas-update-insights",
+  "sha256": "19944f653b39cfecb938174ca286525457fb4afafb3e14cec0755b2b62cfd0eb",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 12,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

@@ -1,0 +1,12 @@
+{
+  "skill": "executing-plans",
+  "sha256": "ea6f75089bb9248a75690fcd91aa46bb507c5144d24359a507548f0c8c43f0ce",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 17,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

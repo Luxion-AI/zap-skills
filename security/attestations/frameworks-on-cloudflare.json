@@ -1,0 +1,12 @@
+{
+  "skill": "frameworks-on-cloudflare",
+  "sha256": "6ca4a92daab5ab7a9a71e00cf5243c017ab6a32ee95dbd073cf4ff0ec6d5ed5f",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 8,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

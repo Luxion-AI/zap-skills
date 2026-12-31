@@ -1,0 +1,12 @@
+{
+  "skill": "android-navigation-event",
+  "sha256": "9a5dea0bc738cb75891724c24b2378d16316742bced5a6395c4184ea01c5e8d4",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 7,
+  "cisco_severity": "LOW",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

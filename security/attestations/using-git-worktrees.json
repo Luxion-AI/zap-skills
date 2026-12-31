@@ -1,0 +1,12 @@
+{
+  "skill": "using-git-worktrees",
+  "sha256": "acc31b9d629605c8b1550db6943ad5398df8f37949f69df12ffaf54c908711cb",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 11,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

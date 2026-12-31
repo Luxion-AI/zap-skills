@@ -1,0 +1,12 @@
+{
+  "skill": "expo-design-system",
+  "sha256": "10c73b10ccfb02d81a4e6a6df18f44b25b60373598d9a7a8de9aed33a7b0f21d",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "qwen3.8-27b",
+  "llm_judge_severity": "SAFE",
+  "risk_score": 0,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

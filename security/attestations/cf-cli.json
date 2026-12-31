@@ -1,0 +1,12 @@
+{
+  "skill": "cf-cli",
+  "sha256": "7e6f72159363b0f7de8ebc25c70f3ce820f22c021d5af57a775d35dab7eb714d",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "auto",
+  "llm_judge_severity": "SAFE",
+  "risk_score": 22,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

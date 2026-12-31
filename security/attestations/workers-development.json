@@ -1,0 +1,12 @@
+{
+  "skill": "workers-development",
+  "sha256": "d30c7fee002621414c39e697daf9022ee2815d29937ac6c30f0f77f8772b26e6",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 0,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

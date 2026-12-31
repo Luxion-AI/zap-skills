@@ -1,0 +1,12 @@
+{
+  "skill": "zap-arch-ops",
+  "sha256": "601561e1ca98e1e7aee1579da1500400557c141b3ae15033b1786c31131cdb38",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "auto",
+  "llm_judge_severity": "SAFE",
+  "risk_score": 5,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

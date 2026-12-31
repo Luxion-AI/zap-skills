@@ -1,0 +1,12 @@
+{
+  "skill": "expo-animation",
+  "sha256": "858a6e11f5b766243ae170a2fd0cb2a3b1760d776d640dc64a53725dd4168436",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 12,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

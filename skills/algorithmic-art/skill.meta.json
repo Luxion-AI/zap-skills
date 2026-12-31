@@ -1,0 +1,16 @@
+{
+  "name": "algorithmic-art",
+  "version": "1.0.0",
+  "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.",
+  "author": "Anthropic",
+  "license": "Apache-2.0",
+  "source_repo": "anthropics/skills",
+  "source_commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+  "source_url": "https://github.com/anthropics/skills/tree/719bc4d77075/skills/algorithmic-art",
+  "capabilities": {
+    "shell": false,
+    "network": false,
+    "filesystem_write": false,
+    "read_only": true
+  }
+}

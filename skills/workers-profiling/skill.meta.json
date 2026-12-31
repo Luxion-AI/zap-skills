@@ -1,0 +1,16 @@
+{
+  "name": "workers-profiling",
+  "version": "1.0.0",
+  "description": "Profile or debug CPU usage and memory allocation in deployed Cloudflare Workers and Durable Objects. Then use this information to optimize your code.",
+  "author": "Cloudflare",
+  "license": "Apache-2.0",
+  "source_repo": "cloudflare/skills",
+  "source_commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+  "source_url": "https://github.com/cloudflare/skills/tree/632f781b4a1f/skills/workers-profiling",
+  "capabilities": {
+    "shell": false,
+    "network": false,
+    "filesystem_write": false,
+    "read_only": true
+  }
+}

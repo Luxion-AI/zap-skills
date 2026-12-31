@@ -1,0 +1,16 @@
+{
+  "name": "android-navigation-event",
+  "version": "1.0.0",
+  "description": "Intercept back gestures and run Predictive Back animations using the",
+  "author": "Google Android",
+  "license": "Apache-2.0",
+  "source_repo": "android/skills",
+  "source_commit": "c3391a1fd07434c7d4e4b34838cbca26e5f569d0",
+  "source_url": "https://github.com/android/skills/tree/c3391a1fd074/navigation/navigation-event",
+  "capabilities": {
+    "shell": false,
+    "network": false,
+    "filesystem_write": false,
+    "read_only": true
+  }
+}

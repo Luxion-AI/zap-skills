@@ -1,0 +1,12 @@
+{
+  "skill": "eas-hosting",
+  "sha256": "4d83c7c92aae8c3a910f1e9072f01f4ff1367e959036069a85b6e335271bec31",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "claude-opus-4-5",
+  "llm_judge_severity": "SAFE",
+  "risk_score": 22,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

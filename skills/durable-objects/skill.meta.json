@@ -1,0 +1,16 @@
+{
+  "name": "durable-objects",
+  "version": "1.0.0",
+  "description": "Build, debug, or review Cloudflare Durable Objects code for persistent state and coordination.",
+  "author": "Cloudflare",
+  "license": "Apache-2.0",
+  "source_repo": "cloudflare/skills",
+  "source_commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+  "source_url": "https://github.com/cloudflare/skills/tree/632f781b4a1f/skills/durable-objects",
+  "capabilities": {
+    "shell": false,
+    "network": false,
+    "filesystem_write": false,
+    "read_only": true
+  }
+}

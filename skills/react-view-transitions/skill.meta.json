@@ -1,0 +1,16 @@
+{
+  "name": "react-view-transitions",
+  "version": "1.0.0",
+  "description": "Guide for implementing smooth, native-feeling animations using React's View Transition API (`<ViewTransition>` component, `addTransitionType`, and CSS view transition pseudo-elements). Use this skill whenever the user wants to add page transitions, animate route changes, create shared element animations, animate enter/exit of components, animate list reorder, implement directional (forward/back) navigation animations, or integrate view transitions in Next.js. Also use when the user mentions view transitions, `startViewTransition`, `ViewTransition`, transition types, or asks about animating between UI states in React without third-party animation libraries.",
+  "author": "Vercel Engineering",
+  "license": "MIT",
+  "source_repo": "vercel-labs/agent-skills",
+  "source_commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+  "source_url": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9e/skills/react-view-transitions",
+  "capabilities": {
+    "shell": false,
+    "network": false,
+    "filesystem_write": false,
+    "read_only": true
+  }
+}

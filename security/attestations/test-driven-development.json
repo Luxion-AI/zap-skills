@@ -1,0 +1,12 @@
+{
+  "skill": "test-driven-development",
+  "sha256": "9a05cc45a10f10a615b55ee3ff42a6d3e96a3665c87e006fd47d5027e1fbfb4f",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 0,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

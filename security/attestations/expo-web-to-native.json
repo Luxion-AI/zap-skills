@@ -1,0 +1,12 @@
+{
+  "skill": "expo-web-to-native",
+  "sha256": "bebef507ff9d088a2c4dbd270cedb037dbee4f1f4a6e863b6adaf8135eecf2a7",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 12,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

@@ -1,0 +1,12 @@
+{
+  "skill": "react-view-transitions",
+  "sha256": "8b40ae447b241901349d6dfc6f63eca41241a43edc5800ab053345d536be111f",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 7,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

@@ -1,0 +1,12 @@
+{
+  "skill": "wrangler",
+  "sha256": "ccbb0754a38bf169d487b01e7d92845205cbf41e39d1505d500d55370f912992",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 8,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

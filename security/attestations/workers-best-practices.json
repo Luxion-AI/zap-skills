@@ -1,0 +1,12 @@
+{
+  "skill": "workers-best-practices",
+  "sha256": "656a18b6422945ab761cb82218022b6c376f79a45ef919690d2e0652da1d843c",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 10,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

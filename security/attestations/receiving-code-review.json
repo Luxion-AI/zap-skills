@@ -1,0 +1,12 @@
+{
+  "skill": "receiving-code-review",
+  "sha256": "2664c0289c6dc0579a0f5a488aa7c6640bdf5cb59cfb3f7f811a219c39112808",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "gpt-oss-120b",
+  "llm_judge_severity": "SAFE",
+  "risk_score": 0,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

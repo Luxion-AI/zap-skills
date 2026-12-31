@@ -1,0 +1,12 @@
+{
+  "skill": "dispatching-parallel-agents",
+  "sha256": "0869f6c78a548c687693ed9e1ce6cdb242a812ea7ea74e0c89be741779cbfd63",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "qwen3.8-27b",
+  "llm_judge_severity": "SAFE",
+  "risk_score": 0,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

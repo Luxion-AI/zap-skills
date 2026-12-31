@@ -1,0 +1,16 @@
+{
+  "name": "pdf",
+  "version": "1.0.0",
+  "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.",
+  "author": "Anthropic",
+  "license": "Apache-2.0",
+  "source_repo": "anthropics/skills",
+  "source_commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+  "source_url": "https://github.com/anthropics/skills/tree/719bc4d77075/skills/pdf",
+  "capabilities": {
+    "shell": false,
+    "network": false,
+    "filesystem_write": true,
+    "read_only": false
+  }
+}

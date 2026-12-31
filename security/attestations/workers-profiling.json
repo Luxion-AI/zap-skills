@@ -1,0 +1,12 @@
+{
+  "skill": "workers-profiling",
+  "sha256": "f740dd21d5252d7b65f28ee063b15be000a32385826635f1d8c98e27598586f6",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 0,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

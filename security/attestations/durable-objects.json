@@ -1,0 +1,12 @@
+{
+  "skill": "durable-objects",
+  "sha256": "504a8d89a9c54a92fbb62ccd9b4628b8ade999a89c50f909dd67f1577c106637",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "gpt-oss-120b",
+  "llm_judge_severity": "SAFE",
+  "risk_score": 0,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

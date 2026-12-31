@@ -1,0 +1,12 @@
+{
+  "skill": "expo-module",
+  "sha256": "90f0bc2f2610669b5de387ad7b5c20311344c8c0cfda53be5867aa9fce38dcd2",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "claude-opus-4-5",
+  "llm_judge_severity": "SAFE",
+  "risk_score": 23,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

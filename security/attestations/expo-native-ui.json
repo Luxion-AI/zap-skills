@@ -1,0 +1,12 @@
+{
+  "skill": "expo-native-ui",
+  "sha256": "0adb0159be7a61c53951bec421e61769faee1e14060f664d4907b7d0e0bf7f93",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "qwen3.8-27b",
+  "llm_judge_severity": "SAFE",
+  "risk_score": 19,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

@@ -1,0 +1,12 @@
+{
+  "skill": "nextjs-on-cloudflare",
+  "sha256": "a34eca1268d537958da94527462bafc619289653870fd77f25e0f518dc992454",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "claude-opus-4-5",
+  "llm_judge_severity": "LOW",
+  "risk_score": 20,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

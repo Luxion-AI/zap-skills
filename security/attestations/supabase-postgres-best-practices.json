@@ -1,0 +1,12 @@
+{
+  "skill": "supabase-postgres-best-practices",
+  "sha256": "8d678474975ccfb4a89f06291d365ebad00bd244ae77c47936afb4ca30a43ab2",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "SAFE",
+  "risk_score": 0,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

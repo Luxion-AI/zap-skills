@@ -1,0 +1,12 @@
+{
+  "skill": "requesting-code-review",
+  "sha256": "9ec10df55cb7755801f56a7c4aae491d6c2d40e5b809c2c9b7568c9a7d2eee9b",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "llama-3.3-70b-instruct",
+  "llm_judge_severity": "LOW",
+  "risk_score": 7,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

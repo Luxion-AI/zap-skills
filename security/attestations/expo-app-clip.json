@@ -1,0 +1,12 @@
+{
+  "skill": "expo-app-clip",
+  "sha256": "6b810adf027e4c01ed7ce4582f4132f825c6d6e7d0478145822375937712e725",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "claude-opus-4-5",
+  "llm_judge_severity": "SAFE",
+  "risk_score": 25,
+  "cisco_severity": "INFO",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}

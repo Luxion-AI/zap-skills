@@ -1,0 +1,12 @@
+{
+  "skill": "android-xml-to-compose",
+  "sha256": "9f23611853298d2a44698554d8d5fdcddbc825a0033111a7a4af64ca56637ae2",
+  "layer0_hygiene": "PASS",
+  "backend": "freellmapi",
+  "llm_judge_model": "claude-opus-4-5",
+  "llm_judge_severity": "SAFE",
+  "risk_score": 25,
+  "cisco_severity": "SAFE",
+  "verdict": "VERIFIED",
+  "checked_at": "2026-12-31T18:16:01Z"
+}
