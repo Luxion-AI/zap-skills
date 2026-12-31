@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "sequence": 1,
+  "sequence": 2,
   "mirror": "Luxion-AI/zap-skills",
-  "generated_at": "2026-12-31T17:13:39Z",
+  "generated_at": "2026-12-31T17:29:34Z",
   "skills": [
     {
       "id": "zap-arch-ops",
@@ -13,7 +13,7 @@
       "sha256": "601561e1ca98e1e7aee1579da1500400557c141b3ae15033b1786c31131cdb38",
       "size_bytes": 1226,
       "source": "Luxion-AI/zap-skills",
-      "scan_status": "verified",
+      "scan_status": "layer0-verified",
       "scanner": "zap-skills-4layer",
       "capabilities": {
         "shell": true,
@@ -27,12 +27,12 @@
       },
       "verification": {
         "layer0_hygiene": "PASS",
-        "backend": "freellmapi",
-        "llm_judge_model": "qwen3.8-27b",
-        "llm_judge_severity": "SAFE",
-        "risk_score": 5,
-        "verdict": "VERIFIED",
-        "checked_at": "2026-12-31T17:13:39Z"
+        "backend": "none",
+        "llm_judge_model": null,
+        "llm_judge_severity": "SKIPPED",
+        "risk_score": null,
+        "verdict": "PASS_L0_ONLY",
+        "checked_at": "2026-12-31T17:29:34Z"
       }
     }
   ]
